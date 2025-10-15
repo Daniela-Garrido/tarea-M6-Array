@@ -12,40 +12,39 @@ const pokemones = [
     { id: "7", nombre: "fearow", img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/22.png' },
     { id: "8", nombre: "ekans", img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/23.png' },
     { id: "9", nombre: "arbok", img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/24.png' },
- 
 
 ];
 
 const busqueda = ref('');
 const error = ref('');
 
-// Método simple de validación
+// Método de validación
 const validarBusqueda = () => {
     error.value = ''; // Limpiar error anterior
-    
+
     if (busqueda.value.trim() === '') {
         error.value = 'Por favor, ingresa un nombre de Pokémon';
         return false;
     }
-    
+
     if (busqueda.value.length < 2) {
         error.value = 'La búsqueda debe tener al menos 2 caracteres';
         return false;
     }
-    
+
     if (!/^[a-zA-Z]+$/.test(busqueda.value)) {
         error.value = 'Solo se permiten letras (sin números ni caracteres especiales)';
         return false;
     }
-    
+
     return true; // Validación pasó
 };
 
 const pokemonesFiltrados = computed(() => {
-    // 1. Si no hay texto de búsqueda, mostrar TODOS los pokémones
+    // Si no hay búsqueda, estan todos los pokémones
     if (!busqueda.value) return pokemones;
 
-    // 2. Si hay búsqueda, filtrar la lista
+    // Si hay búsqueda, filtrar la lista de cards // iguala a minúsculas para evitar errores
     return pokemones.filter(pokemon =>
         pokemon.nombre.toLowerCase().includes(busqueda.value.toLowerCase())
     );
